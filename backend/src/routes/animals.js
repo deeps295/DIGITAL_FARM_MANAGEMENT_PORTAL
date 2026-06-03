@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { auth } = require('../middleware/auth');
+const { getAnimals, getAnimal, createAnimal, updateAnimal, deleteAnimal } = require('../controllers/animalController');
+router.use(auth);
+router.get('/', getAnimals);
+router.get('/:id', getAnimal);
+router.post('/', createAnimal);
+router.put('/:id', updateAnimal);
+router.delete('/:id', deleteAnimal);
+module.exports = router;

@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { auth } = require('../middleware/auth');
+const { getTreatments, createTreatment, updateTreatment, deleteTreatment, getAMUReport } = require('../controllers/treatmentController');
+router.use(auth);
+router.get('/', getTreatments);
+router.get('/report', getAMUReport);
+router.post('/', createTreatment);
+router.put('/:id', updateTreatment);
+router.delete('/:id', deleteTreatment);
+module.exports = router;
